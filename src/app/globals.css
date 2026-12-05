@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+:root {
+  --u: min(calc(100vw / 1600), calc(100vh / 900));
+  --cream: #f5efe2;
+  --obsidian: #161124;
+  --obsidian-surface: #221b33;
+  --lavender: #cdb8ff;
+  --lavender-white: #f5f1fc;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    background: var(--obsidian);
+    color: var(--lavender-white);
+    font-family: var(--font-manrope), Manrope, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+  }
+}
+
+/* =========================================================================
+   Hero / Night Flower Valley Experience (preserved 1:1 on home route)
+   ========================================================================= */
+.valley-experience {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: var(--cream);
+}
+
+.valley-experience #valley {
+  position: absolute;
+  inset: 0;
+}
+
+.valley-experience .js-canvas-container {
+  position: absolute;
+  inset: 0;
+}
+
+.valley-experience .js-canvas-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.lil-gui {
+  display: none !important;
+}
+
+.valley-experience .ui {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.valley-experience .ui.on {
+  opacity: 1;
+}
+
+.valley-experience .ui a,
+.valley-experience .ui button {
+  pointer-events: auto;
+}
+
+.valley-experience header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(24 * var(--u)) calc(44 * var(--u)) 0;
+  z-index: 10;
+}
+
+.valley-experience .logo {
+  font-size: calc(26 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.valley-experience nav {
+  display: flex;
+  align-items: center;
+  gap: calc(44 * var(--u));
+  font-size: calc(14.5 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.valley-experience nav a:not(.pill) {
+  transition: opacity 0.2s;
+}
+
+.valley-experience nav a:not(.pill):hover {
+  opacity: 0.6;
+}
+
+.valley-experience .pill {
+  display: inline-flex;
+  align-items: center;
+  height: calc(46 * var(--u));
+  padding: 0 calc(26 * var(--u));
+  border-radius: 99px;
+  background: var(--cream);
+  color: #151510;
+  transition: transform 0.25s;
+}
+
+.valley-experience .pill:hover {
+  transform: translateY(-1px);
+}
+
+.valley-experience .mobile-menu-btn {
+  display: none;
+}
+
+.valley-experience .hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-46%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.valley-experience h1 {
+  font: 400 min(calc(112 * var(--u)), 6.4vw) / 0.96 var(--font-antonio), Antonio,
+    "Arial Narrow", sans-serif;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.valley-experience .cap {
+  margin-top: calc(48 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: 1.3;
+}
+
+.valley-experience .go {
+  display: grid;
+  place-items: center;
+  margin-top: calc(34 * var(--u));
+  width: calc(58 * var(--u));
+  height: calc(58 * var(--u));
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  transition: background 0.3s, color 0.3s;
+}
+
+.valley-experience .go:hover {
+  background: var(--cream);
+  color: #151510;
+}
+
+.valley-experience .go svg {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.valley-experience .corner {
+  position: absolute;
+  right: calc(44 * var(--u));
+  bottom: calc(44 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+  font-size: calc(12.5 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.valley-experience .corner i {
+  width: 1px;
+  height: calc(26 * var(--u));
+  background: rgba(245, 239, 226, 0.45);
+}
+
+.valley-experience .sound {
+  display: grid;
+  place-items: center;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+}
+
+.valley-experience .sound svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.valley-experience .sound .w {
+  transition: opacity 0.3s;
+}
+
+.valley-experience .sound[aria-pressed="false"] .w {
+  opacity: 0;
+}
+
+.valley-experience .sound[aria-pressed="true"] .x {
+  opacity: 0;
+}
+
+.valley-experience .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: #000;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+.valley-experience .loader.gone {
+  opacity: 0;
+}
+
+.valley-experience .loader span {
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  min-width: 6px;
+  min-height: 6px;
+  border-radius: 50%;
+  background: var(--cream);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(0.4);
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 820px) {
+  .valley-experience {
+    --u: 1px;
+  }
+
+  .valley-experience header {
+    padding: 18px 18px 0;
+  }
+
+  .valley-experience nav a:not(.pill) {
+    display: none;
+  }
+
+  .valley-experience .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 99px;
+    border: 1px solid rgba(245, 239, 226, 0.25);
+    background: rgba(12, 12, 16, 0.65);
+    backdrop-filter: blur(8px);
+  }
+
+  .valley-experience .pill {
+    height: 40px;
+    padding: 0 18px;
+    font-size: 12px;
+  }
+
+  .valley-experience .hero {
+    left: 20px;
+    right: 20px;
+  }
+
+  .valley-experience .corner {
+    left: 20px;
+    right: 20px;
+    bottom: 30px;
+    font-size: 11px;
+    justify-content: center;
+  }
+
+  .valley-experience h1 {
+    font-size: clamp(40px, 13vw, 72px);
+    white-space: normal;
+  }
+
+  .valley-experience .cap {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valley-experience .loader span {
+    animation: none;
+  }
+}
+
+/* =========================================================================
+   Studio Typography & Utility Helpers for Portfolio Pages
+   ========================================================================= */
+.font-display {
+  font-family: var(--font-antonio), Antonio, "Arial Narrow", sans-serif;
+}
+
+.studio-card {
+  background: linear-gradient(
+    180deg,
+    rgba(40, 32, 61, 0.78) 0%,
+    rgba(25, 20, 40, 0.92) 100%
+  );
+  border: 1px solid rgba(205, 184, 255, 0.16);
+}
+
+.studio-card:hover {
+  border-color: rgba(205, 184, 255, 0.36);
+}
+
+.experience-band .studio-card {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 21, 44, 0.58) 0%,
+    rgba(18, 13, 30, 0.72) 100%
+  );
+  border-color: rgba(205, 184, 255, 0.24);
+}
+
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}
