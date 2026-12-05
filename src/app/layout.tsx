@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Antonio, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { PROFILE } from "@/data/fallbackPortfolio";
 import "./globals.css";
 
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["400"],
+const antonio = localFont({
+  src: "./fonts/antonio-latin.woff2",
+  weight: "400",
   variable: "--font-antonio",
   display: "swap",
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
+  weight: "400 700",
   variable: "--font-manrope",
   display: "swap",
 });
