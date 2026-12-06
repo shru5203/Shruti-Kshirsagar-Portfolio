@@ -27,7 +27,6 @@ export default async function AboutPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="About Me"
         title="Rooted in Curiosity. Built With Code."
         description="Software Developer with hands-on experience across React.js, Next.js, Node.js, Express.js, React Native, and SQL/NoSQL databases."
         backgroundImage="/images/about-bg.webp"

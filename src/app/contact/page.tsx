@@ -21,7 +21,6 @@ export default function ContactPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Let’s Talk"
         title="Start a Conversation"
         description="Open to Software Developer, Full Stack, Frontend, and React Native roles or collaborative builds."
       />

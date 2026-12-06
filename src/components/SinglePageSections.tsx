@@ -159,7 +159,7 @@ export function SinglePageSections({
         <section
           id="work"
           aria-labelledby="selected-work-heading"
-          className="cv-section scroll-mt-24 space-y-10"
+          className="scroll-mt-24 space-y-10"
         >
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">

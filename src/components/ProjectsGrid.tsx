@@ -50,9 +50,9 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
           No published projects match this filter yet.
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        <div className="relative space-y-8 pb-8">
+          {filtered.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
       )}

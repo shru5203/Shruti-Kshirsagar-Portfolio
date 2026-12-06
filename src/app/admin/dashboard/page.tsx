@@ -138,7 +138,7 @@ export default function AdminDashboardPage() {
               <p className="text-xs uppercase tracking-[0.16em] text-[#F5F1FC]/60">
                 Projects
               </p>
-              <p className="mt-2 font-display text-4xl text-[#F5F1FC]">
+              <p className="mt-2 text-3xl font-bold text-[#F5F1FC]">
                 {stats.publishedProjects}
                 <span className="text-lg text-[#F5F1FC]/45">
                   /{stats.totalProjects}
@@ -149,7 +149,7 @@ export default function AdminDashboardPage() {
               <p className="text-xs uppercase tracking-[0.16em] text-[#F5F1FC]/60">
                 Skills
               </p>
-              <p className="mt-2 font-display text-4xl text-[#CDB8FF]">
+              <p className="mt-2 text-3xl font-bold text-[#CDB8FF]">
                 {stats.totalSkills}
               </p>
             </div>
@@ -157,7 +157,7 @@ export default function AdminDashboardPage() {
               <p className="text-xs uppercase tracking-[0.16em] text-[#F5F1FC]/60">
                 Experience Roles
               </p>
-              <p className="mt-2 font-display text-4xl text-[#F5F1FC]">
+              <p className="mt-2 text-3xl font-bold text-[#F5F1FC]">
                 {stats.totalExperience}
               </p>
             </div>
@@ -165,7 +165,7 @@ export default function AdminDashboardPage() {
               <p className="text-xs uppercase tracking-[0.16em] text-[#F5F1FC]/60">
                 Unread Messages
               </p>
-              <p className="mt-2 font-display text-4xl text-[#CDB8FF]">
+              <p className="mt-2 text-3xl font-bold text-[#CDB8FF]">
                 {stats.unreadMessages}
                 <span className="text-lg text-[#F5F1FC]/45">
                   /{stats.totalMessages}

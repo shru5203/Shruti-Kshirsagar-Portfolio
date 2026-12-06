@@ -25,7 +25,6 @@ export default async function ProjectsPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Selected Work"
         title="Projects Across Web, APIs & Mobile"
         description="A curated collection of full-stack web applications, REST API integrations, and React Native mobile apps detailing my exact roles and engineering contributions."
       />

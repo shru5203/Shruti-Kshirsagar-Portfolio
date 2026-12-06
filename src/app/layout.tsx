@@ -3,10 +3,24 @@ import localFont from "next/font/local";
 import { PROFILE } from "@/data/fallbackPortfolio";
 import "./globals.css";
 
-const antonio = localFont({
-  src: "./fonts/antonio-latin.woff2",
+const cormorantGaramond = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
+  weight: "600 700",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin.woff2",
+  weight: "400 700",
+  variable: "--font-body",
+  display: "swap",
+});
+
+const petitFormalScript = localFont({
+  src: "./fonts/petit-formal-script-latin.woff2",
   weight: "400",
-  variable: "--font-antonio",
+  variable: "--font-hero",
   display: "swap",
 });
 
@@ -98,7 +112,10 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${antonio.variable} ${manrope.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorantGaramond.variable} ${montserrat.variable} ${petitFormalScript.variable} ${manrope.variable}`}
+    >
       <body>
         <script
           type="application/ld+json"

@@ -35,7 +35,6 @@ export default async function JourneyPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Experience • Skills • Education"
         title="Engineering Journey & Technical Stack"
         description="From full-stack Java MVC modules to MERN and React Native mobile applications, here is the stack and progression behind my work."
       />

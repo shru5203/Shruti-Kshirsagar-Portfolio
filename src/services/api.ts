@@ -12,9 +12,28 @@ import type {
   SkillItem,
 } from "@/types";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ||
-  "http://127.0.0.1:5000/api";
+const DEFAULT_SERVER_API_BASE =
+  process.env.NODE_ENV === "production"
+    ? "https://shruti-kshirsagar-portfolio-production.up.railway.app/api"
+    : "http://127.0.0.1:5000/api";
+
+function getApiBase(): string {
+  // Browser requests use the same-origin Next.js `/api/*` rewrite so CORS or
+  // preview deployment domains never block contact/admin API requests.
+  if (typeof window !== "undefined") {
+    return "/api";
+  }
+
+  const raw = (
+    process.env.BACKEND_API_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    DEFAULT_SERVER_API_BASE
+  )
+    .trim()
+    .replace(/\/+$/, "");
+
+  return raw.endsWith("/api") ? raw : `${raw}/api`;
+}
 
 // Brief circuit breaker on SSR/public fallback reads when the backend is offline
 // so page navigations never stall waiting on repeated connection timeouts.
@@ -25,11 +44,15 @@ async function isBackendReachable(): Promise<boolean> {
   if (Date.now() < apiOfflineUntil) return false;
   if (activeOfflineProbe) return activeOfflineProbe;
 
+  const apiBase = getApiBase();
+  const isLocal =
+    apiBase.includes("127.0.0.1") || apiBase.includes("localhost");
+
   activeOfflineProbe = (async () => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 180);
+    const timer = setTimeout(() => controller.abort(), isLocal ? 250 : 1500);
     try {
-      const res = await fetch(`${API_BASE}/health`, {
+      const res = await fetch(`${apiBase}/health`, {
         cache: "no-store",
         signal: controller.signal,
       });
@@ -75,8 +98,10 @@ async function requestJson<T>(
       ? setTimeout(() => controller.abort(), timeoutMs)
       : null;
 
+  const apiBase = getApiBase();
+
   try {
-    const res = await fetch(`${API_BASE}${path}`, {
+    const res = await fetch(`${apiBase}${path}`, {
       ...options,
       headers,
       credentials: "include",
@@ -121,7 +146,11 @@ async function fetchPublicWithFastFallback<T>(
   }
 
   try {
-    const data = await requestJson<T>(path, {}, 600);
+    const timeout =
+      getApiBase().includes("127.0.0.1") || getApiBase().includes("localhost")
+        ? 600
+        : 2500;
+    const data = await requestJson<T>(path, {}, timeout);
     return { data, source: "api" };
   } catch {
     apiOfflineUntil = Date.now() + 30000;
@@ -153,10 +182,14 @@ export async function fetchProjectDetailWithFallback(
   }
 
   try {
+    const timeout =
+      getApiBase().includes("127.0.0.1") || getApiBase().includes("localhost")
+        ? 600
+        : 2500;
     return await requestJson<Project>(
       `/projects/${encodeURIComponent(slugOrId)}`,
       {},
-      600
+      timeout
     );
   } catch {
     apiOfflineUntil = Date.now() + 30000;
@@ -192,8 +225,8 @@ export async function submitContactMessage(data: {
   subject: string;
   message: string;
   website?: string;
-}): Promise<{ message: string }> {
-  return requestJson<{ message: string }>("/contact", {
+}): Promise<{ message: string; emailSent?: boolean }> {
+  return requestJson<{ message: string; emailSent?: boolean }>("/contact", {
     method: "POST",
     body: JSON.stringify(data),
   });

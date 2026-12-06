@@ -38,10 +38,17 @@ export async function submitContact(
       message,
     });
 
+    if (!mailResult.sent) {
+      console.warn(
+        `[contactController] Inquiry #${saved.id} saved in DB, but email notification was not sent (provider=${mailResult.provider}, skipped=${Boolean(mailResult.skipped)}).`
+      );
+    }
+
     res.status(201).json({
       message: "Message sent successfully. Shruti will get back to you soon.",
       id: saved.id,
       emailSent: mailResult.sent,
+      emailProvider: mailResult.provider,
     });
   } catch (err) {
     next(err);

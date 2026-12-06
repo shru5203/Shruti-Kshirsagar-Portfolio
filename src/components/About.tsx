@@ -15,7 +15,7 @@ export function About() {
               </p>
               <h2
                 id="about-heading"
-                className="font-display text-4xl leading-[1.02] tracking-tight text-[#F5F1FC] sm:text-5xl"
+                className="font-display text-3xl leading-[1.22] tracking-tight text-[#F5F1FC] sm:text-4xl"
               >
                 {PROFILE.positioning}
               </h2>
@@ -87,13 +87,13 @@ export function About() {
 
               <div className="grid grid-cols-2 gap-3 border-t border-[#CDB8FF]/15 pt-4">
                 <div className="rounded-xl border border-[#CDB8FF]/10 bg-[#221B33]/80 p-3">
-                  <p className="font-display text-2xl text-[#CDB8FF]">5+</p>
+                  <p className="text-2xl font-bold text-[#CDB8FF]">5+</p>
                   <p className="text-[11px] uppercase tracking-wider text-[#F5F1FC]/65">
                     Web & Mobile Apps
                   </p>
                 </div>
                 <div className="rounded-xl border border-[#CDB8FF]/10 bg-[#221B33]/80 p-3">
-                  <p className="font-display text-2xl text-[#CDB8FF]">10+</p>
+                  <p className="text-2xl font-bold text-[#CDB8FF]">10+</p>
                   <p className="text-[11px] uppercase tracking-wider text-[#F5F1FC]/65">
                     App Modules Built
                   </p>
