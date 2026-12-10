@@ -14,6 +14,7 @@ export interface Project {
   role: string;
   category: string;
   imageUrl: string | null;
+  imageAlt?: string;
   githubUrl: string | null;
   liveUrl: string | null;
   featured: boolean;

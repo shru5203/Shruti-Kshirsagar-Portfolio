@@ -14,12 +14,14 @@ export const PROFILE = {
   email: "shrutikshirsagar05@gmail.com",
   phone: "+91 9356269169",
   resumePath: "/resume/ShrutiKshirsagar_Resume.pdf",
-  linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  linkedinUrl:
+    process.env.NEXT_PUBLIC_LINKEDIN_URL ||
+    "https://in.linkedin.com/in/shruti-kshirsagar-381090255",
   githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || "",
   positioning:
-    "Software Developer building responsive web and mobile applications, with hands-on experience across React.js, Next.js, Node.js, Express.js, React Native, and SQL/NoSQL databases.",
+    "Building Scalable Web Applications, REST APIs & Cross-Platform Mobile Experiences.",
   summary:
-    "Results-driven Software Developer with hands-on experience contributing to 5+ web and mobile application projects and developing 10+ functional application modules using JavaScript, React.js, Next.js, Node.js, Express.js, and React Native. Skilled in building responsive user interfaces, integrating RESTful APIs, managing SQL/NoSQL databases, and implementing end-to-end application workflows.",
+    "Full Stack Software Developer with 2+ years of experience developing responsive web and cross-platform mobile applications across the full SDLC. Proficient in React.js, Next.js, React Native, and React-Query, with strong backend experience in Node.js, Express.js, REST APIs, MongoDB, and MySQL. Successfully delivered 5+ web/mobile projects and 10+ functional modules, focusing on scalable architecture, API performance, and Agile collaboration.",
 };
 
 export const FALLBACK_EXPERIENCES: ExperienceItem[] = [
@@ -28,40 +30,71 @@ export const FALLBACK_EXPERIENCES: ExperienceItem[] = [
     company: "Vionsys IT Solutions India Pvt. Ltd.",
     position: "Software Developer",
     location: "Pune",
-    startDate: "May 2026",
+    startDate: "Dec 2025",
     endDate: "Present",
     description:
       "Developed and contributed to 5+ web and mobile application projects using the MERN Stack and React Native in an Agile development environment.",
     highlights: [
       "Developed and contributed to 5+ web and mobile application projects using the MERN Stack and React Native.",
-      "Built responsive and reusable UI components using React.js, React Native, Redux, and JavaScript, and developed and integrated REST APIs using Node.js and Express.js.",
-      "Worked with MongoDB and SQL for database management and implemented mobile features including navigation, tabs, and API integration.",
-      "Collaborated in an Agile development environment to develop, test, and deploy application modules.",
+      "Built responsive, cross-browser, and reusable UI components using React.js, HTML5, CSS3, React Native, Redux, and JavaScript (ES6+), translating UI/UX designs into mobile-first layouts and managing state with React Hooks.",
+      "Developed and integrated REST APIs using Node.js and Express.js, and worked with MongoDB and MySQL for database management; implemented mobile features including navigation, tabs, and API integration.",
+      "Debugged and optimized application performance, resolved responsiveness issues, and followed Git/GitHub workflows while collaborating in an Agile development environment to develop, test, and deploy application modules.",
     ],
     technologies: [
       "React.js",
       "React Native",
-      "Redux",
+      "JavaScript (ES6+)",
+      "HTML5",
+      "CSS3",
       "Node.js",
       "Express.js",
       "MongoDB",
-      "SQL",
+      "MySQL",
+      "Redux",
       "REST APIs",
+      "Git",
+      "GitHub",
     ],
     sortOrder: 1,
   },
   {
     id: 2,
+    company: "Enthraltech Pvt. Ltd.",
+    position: "Implementation Engineer (SQL)",
+    location: "Pune",
+    startDate: "Aug 2025",
+    endDate: "Nov 2025",
+    description:
+      "Implemented and configured software solutions as per client requirements, writing optimized SQL queries, stored procedures, and performing data migration and validation.",
+    highlights: [
+      "Implemented and configured software solutions as per client requirements, coordinating with stakeholders to gather requirements and ensure smooth deployment and onboarding.",
+      "Wrote and optimized SQL queries, joins, views, and stored procedures to extract, validate, and report business data.",
+      "Performed data migration, cleansing, and validation across systems, ensuring data accuracy and integrity for client environments.",
+      "Troubleshot and resolved application and database issues, and prepared technical documentation and user support guides.",
+    ],
+    technologies: [
+      "SQL",
+      "Stored Procedures",
+      "Joins",
+      "Data Migration",
+      "Query Optimization",
+    ],
+    sortOrder: 2,
+  },
+  {
+    id: 3,
     company: "Greateway Software Pvt. Ltd.",
     position: "Java Full Stack Developer Intern",
     location: "Pune",
-    startDate: "Oct 2025",
-    endDate: "Mar 2026",
+    startDate: "Jan 2025",
+    endDate: "Aug 2025",
     description:
-      "Developed MVC-based Java web application modules with MySQL and REST API integration, alongside debugging and performance optimization.",
+      "Developed MVC-based Java web application modules with MySQL and REST API integration, CRUD workflows, and Postman API testing.",
     highlights: [
       "Developed web application modules using Java, Servlets, JSP, and JDBC.",
       "Built MVC-based applications, integrated MySQL databases and REST APIs, and performed debugging and application performance optimization.",
+      "Implemented CRUD operations, form validation, and session-based user authentication using Servlets, JSP, and JDBC to deliver end-to-end application workflows.",
+      "Tested REST APIs using Postman, fixed defects, and applied OOP principles and clean coding practices while collaborating with the team through Git and GitHub.",
     ],
     technologies: [
       "Java",
@@ -71,8 +104,11 @@ export const FALLBACK_EXPERIENCES: ExperienceItem[] = [
       "MVC",
       "MySQL",
       "REST APIs",
+      "Postman",
+      "Git",
+      "GitHub",
     ],
-    sortOrder: 2,
+    sortOrder: 3,
   },
 ];
 
@@ -86,9 +122,12 @@ const RAW_SKILL_GROUPS: Array<{ category: string; items: string[] }> = [
       "React.js",
       "Next.js",
       "Redux",
+      "React-Query",
       "Tailwind CSS",
       "React Hooks",
       "Context API",
+      "React Router",
+      "Framer Motion",
       "Responsive Design",
     ],
   },
@@ -106,7 +145,12 @@ const RAW_SKILL_GROUPS: Array<{ category: string; items: string[] }> = [
   },
   {
     category: "Databases",
-    items: ["MySQL", "MongoDB", "Prisma ORM"],
+    items: [
+      "MySQL",
+      "MongoDB",
+      "Prisma ORM",
+      "SQL (Joins, Views, Stored Procedures)",
+    ],
   },
   {
     category: "Mobile",
@@ -174,6 +218,8 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Improved UI consistency, code maintainability, and cross-device compatibility.",
     ],
     imageUrl: "/projects/next-hrms.webp",
+    imageAlt:
+      "Next HRMS Website screenshot showing employee profile and human resource management interface built with Next.js and React.js",
     githubUrl: null,
     liveUrl: "https://main.d3iak5ajf3zeht.amplifyapp.com/login",
     featured: true,
@@ -208,6 +254,8 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Connected frontend and backend services and verified endpoints using Postman.",
     ],
     imageUrl: "/projects/izzah-fashion.webp",
+    imageAlt:
+      "Izzah Fashion and Clothing Website screenshot showcasing responsive product layouts and e-commerce storefront UI",
     githubUrl: null,
     liveUrl: "https://izzah.shop/",
     featured: true,
@@ -240,6 +288,8 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Generated installable Android APK builds using Expo EAS Build.",
     ],
     imageUrl: "/projects/transient-pay.webp",
+    imageAlt:
+      "Transient Pay Passenger Mobile App screens displaying Home, Wallet, QR transit scanning, and Ride modules in React Native",
     githubUrl: null,
     liveUrl: null,
     featured: true,
@@ -272,6 +322,8 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Enhanced UI/UX clarity and cross-device responsiveness across desktop and mobile.",
     ],
     imageUrl: "/projects/envoici.webp",
+    imageAlt:
+      "Envoici Accounting and Bookkeeping Website screenshot featuring invoicing, expense tracking, and VAT calculation UI",
     githubUrl: null,
     liveUrl: "https://envoici.swapnilpatil.workers.dev/",
     featured: false,
@@ -303,6 +355,8 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Delivered responsive layouts with clean typography and cross-device compatibility.",
     ],
     imageUrl: "/projects/agora-global.webp",
+    imageAlt:
+      "Agora Global IT Services Website screenshot highlighting corporate services, technology stack, and project showcase sections",
     githubUrl: null,
     liveUrl: "https://agoraglobal.it.com/",
     featured: false,

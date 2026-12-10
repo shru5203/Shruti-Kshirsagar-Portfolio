@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Journey & Skills",
   description:
-    "Career timeline at Vionsys IT Solutions and Greateway Software, categorized technical stack, and academic certifications.",
+    "Career timeline at Vionsys IT Solutions, Enthraltech, and Greateway Software, categorized technical stack, and academic certifications.",
   alternates: { canonical: "/journey" },
   openGraph: {
     title: "Engineering Journey & Skills | Shruti Kshirsagar",
@@ -36,7 +36,7 @@ export default async function JourneyPage() {
     <PageShell>
       <PageHero
         title="Engineering Journey & Technical Stack"
-        description="From full-stack Java MVC modules to MERN and React Native mobile applications, here is the stack and progression behind my work."
+        description="From full-stack Java MVC and SQL implementation to MERN and React Native mobile applications, here is the stack and progression behind my work."
       />
 
       <div className="mx-auto max-w-6xl space-y-16 px-6 py-14 sm:px-8 sm:py-16">

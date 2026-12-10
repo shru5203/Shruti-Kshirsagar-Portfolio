@@ -1,4 +1,5 @@
 import type { SkillItem } from "@/types";
+import { BlurText } from "./BlurText";
 import { MotionSection } from "./MotionSection";
 
 const CATEGORY_ORDER = [
@@ -37,12 +38,12 @@ export function Skills({ skills }: { skills: SkillItem[] }) {
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#CDB8FF]">
           Capabilities
         </p>
-        <h2
+        <BlurText
+          as="h2"
           id="skills-heading"
-          className="font-display text-3xl tracking-tight text-[#F5F1FC] sm:text-4xl"
-        >
-          Technical Skills & Workflow
-        </h2>
+          text="Technical Skills & Workflow"
+          className="font-display text-3xl font-bold tracking-tight text-[#F5F1FC] sm:text-4xl"
+        />
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

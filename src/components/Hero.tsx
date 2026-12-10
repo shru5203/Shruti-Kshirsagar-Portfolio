@@ -8,7 +8,12 @@ interface HeroProps {
 export function Hero({ onArrowEnter, onArrowLeave }: HeroProps) {
   return (
     <section className="hero">
-      <h1>Hi, I&apos;m Shruti, a Developer.</h1>
+      <h1 className="font-bold">
+        Hi, I&apos;m Shruti, a Developer.{" "}
+        <span className="sr-only">
+          Shruti Kshirsagar — Full Stack &amp; React Native Developer in Pune
+        </span>
+      </h1>
       <p className="cap">
         Curious by nature.
         <br />

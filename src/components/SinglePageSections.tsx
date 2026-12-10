@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { About } from "@/components/About";
+import { BlurText } from "@/components/BlurText";
 import { ContactForm } from "@/components/ContactForm";
 import { DirectChannelsCard } from "@/components/DirectChannelsCard";
 import { Education } from "@/components/Education";
 import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
+import { MotionSection } from "@/components/MotionSection";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { Skills } from "@/components/Skills";
 import { PROFILE } from "@/data/fallbackPortfolio";
@@ -166,12 +168,12 @@ export function SinglePageSections({
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#CDB8FF]">
                 Selected Work
               </p>
-              <h2
+              <BlurText
+                as="h2"
                 id="selected-work-heading"
-                className="font-display text-3xl tracking-tight text-[#F5F1FC] sm:text-5xl"
-              >
-                Projects Across Web, APIs & Mobile
-              </h2>
+                text="Projects Across Web, APIs & Mobile"
+                className="font-display text-3xl font-bold tracking-tight text-[#F5F1FC] sm:text-5xl"
+              />
             </div>
 
             <Link
@@ -225,12 +227,12 @@ export function SinglePageSections({
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#CDB8FF]">
               Let’s Talk
             </p>
-            <h2
+            <BlurText
+              as="h2"
               id="contact-section-heading"
-              className="font-display text-3xl tracking-tight text-[#F5F1FC] sm:text-5xl"
-            >
-              Start a Conversation
-            </h2>
+              text="Start a Conversation"
+              className="font-display text-3xl font-bold tracking-tight text-[#F5F1FC] sm:text-5xl"
+            />
             <p className="text-sm leading-relaxed text-[#F5F1FC]/75 sm:text-base">
               Open to Software Developer, Full Stack, Frontend, and React Native
               roles or collaborative builds.
@@ -238,8 +240,12 @@ export function SinglePageSections({
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr]">
-            <ContactForm />
-            <DirectChannelsCard />
+            <MotionSection>
+              <ContactForm />
+            </MotionSection>
+            <MotionSection delay={0.1}>
+              <DirectChannelsCard />
+            </MotionSection>
           </div>
         </section>
       </main>

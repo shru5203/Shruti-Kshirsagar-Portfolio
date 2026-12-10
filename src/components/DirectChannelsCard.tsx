@@ -5,7 +5,9 @@ import { PROFILE } from "@/data/fallbackPortfolio";
 export function DirectChannelsCard() {
   return (
     <aside className="studio-card h-fit space-y-6 rounded-3xl p-6 sm:p-8">
-      <h3 className="font-display text-2xl text-[#F5F1FC]">Direct Channels</h3>
+      <h3 className="font-display text-2xl font-bold text-[#F5F1FC]">
+        Direct Channels
+      </h3>
 
       <div className="space-y-4 text-sm">
         <a

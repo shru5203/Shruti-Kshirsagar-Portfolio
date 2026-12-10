@@ -44,9 +44,6 @@ export function Footer() {
             <Link href="/contact" className="hover:text-[#CDB8FF]">
               Contact
             </Link>
-            <Link href="/admin/login" className="hover:text-[#CDB8FF]">
-              Admin
-            </Link>
           </nav>
 
           <div className="flex items-center gap-3">

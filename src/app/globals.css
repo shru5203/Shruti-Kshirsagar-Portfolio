@@ -406,3 +406,57 @@
 .stack-card:hover {
   border-color: rgba(205, 184, 255, 0.45);
 }
+
+/* =========================================================================
+   Slow-Motion Blurred Text & Section Scroll Reveal
+   ========================================================================= */
+.slomo-blur-reveal {
+  will-change: opacity, filter, transform;
+  transition:
+    opacity 1.55s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slomo-blur-reveal[data-visible="false"] {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translate3d(0, 24px, 0);
+}
+
+.slomo-blur-reveal[data-visible="true"] {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0);
+}
+
+.slomo-blur-word {
+  display: inline-block;
+  will-change: opacity, filter, transform;
+  transition:
+    opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-visible="false"] .slomo-blur-word {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 16px, 0);
+}
+
+[data-visible="true"] .slomo-blur-word {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slomo-blur-reveal,
+  .slomo-blur-word {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

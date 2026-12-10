@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react";
+import { BlurText } from "@/components/BlurText";
 import { GitHubIcon } from "@/components/BrandIcons";
+import { MotionSection } from "@/components/MotionSection";
 import { PageShell } from "@/components/PageShell";
 import {
   fetchProjectDetailWithFallback,
@@ -86,9 +88,12 @@ export default async function ProjectDetailPage({
               </span>
             </div>
 
-            <h1 className="font-display text-4xl leading-tight tracking-tight text-[#F5F1FC] sm:text-5xl xl:text-6xl">
-              {project.title}
-            </h1>
+            <BlurText
+              as="h1"
+              text={project.title}
+              immediate
+              className="font-display text-4xl font-bold leading-tight tracking-tight text-[#F5F1FC] sm:text-5xl xl:text-6xl"
+            />
 
             <p className="max-w-2xl text-base leading-relaxed text-[#F5F1FC]/75 sm:text-lg">
               {project.summary}
@@ -125,7 +130,10 @@ export default async function ProjectDetailPage({
           <div className="overflow-hidden rounded-3xl border border-[#CDB8FF]/20 bg-[#221B33] shadow-2xl">
             <img
               src={project.imageUrl || "/projects/next-hrms.webp"}
-              alt={`${project.title} interface preview`}
+              alt={
+                project.imageAlt ||
+                `${project.title} — ${project.category} application interface`
+              }
               decoding="async"
               className="aspect-[16/10] w-full object-cover object-top"
             />
@@ -134,32 +142,36 @@ export default async function ProjectDetailPage({
 
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <div className="space-y-8">
-            <section className="studio-card space-y-4 rounded-2xl p-6 sm:p-8">
-              <h2 className="font-display text-2xl text-[#F5F1FC]">
-                Project Overview
-              </h2>
-              <p className="text-sm leading-relaxed text-[#F5F1FC]/80 sm:text-base">
-                {project.description}
-              </p>
-            </section>
+            <MotionSection>
+              <section className="studio-card space-y-4 rounded-2xl p-6 sm:p-8">
+                <h2 className="font-display text-2xl font-bold text-[#F5F1FC]">
+                  Project Overview
+                </h2>
+                <p className="text-sm leading-relaxed text-[#F5F1FC]/80 sm:text-base">
+                  {project.description}
+                </p>
+              </section>
+            </MotionSection>
 
             {project.highlights?.length > 0 && (
-              <section className="studio-card space-y-4 rounded-2xl p-6 sm:p-8">
-                <h2 className="font-display text-2xl text-[#F5F1FC]">
-                  Key Contributions
-                </h2>
-                <ul className="space-y-3 text-sm text-[#F5F1FC]/80">
-                  {project.highlights.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <CheckCircle2
-                        size={17}
-                        className="mt-0.5 shrink-0 text-[#CDB8FF]"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <MotionSection delay={0.08}>
+                <section className="studio-card space-y-4 rounded-2xl p-6 sm:p-8">
+                  <h2 className="font-display text-2xl font-bold text-[#F5F1FC]">
+                    Key Contributions
+                  </h2>
+                  <ul className="space-y-3 text-sm text-[#F5F1FC]/80">
+                    {project.highlights.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-3">
+                        <CheckCircle2
+                          size={17}
+                          className="mt-0.5 shrink-0 text-[#CDB8FF]"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </MotionSection>
             )}
           </div>
 

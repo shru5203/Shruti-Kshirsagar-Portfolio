@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { BlurText } from "@/components/BlurText";
 import { FlowerFieldCanvas } from "@/components/FlowerFieldCanvas";
+import { MotionSection } from "@/components/MotionSection";
 
 interface PageHeroProps {
   title: string;
@@ -58,22 +60,25 @@ export function PageHero({
               : "max-w-3xl"
           }`}
         >
-          <h1
+          <BlurText
+            as="h1"
+            text={title}
+            immediate
             className={`font-display font-bold tracking-tight text-[#F5F1FC] drop-shadow-[0_3px_22px_rgba(22,17,36,0.85)] ${
               backgroundImage
                 ? "text-3xl leading-[1.12] sm:text-4xl lg:text-5xl"
                 : "text-4xl leading-[1.18] sm:text-6xl"
             }`}
-          >
-            {title}
-          </h1>
-          <p
-            className={`text-sm leading-relaxed text-[#F5F1FC]/95 drop-shadow-[0_2px_14px_rgba(22,17,36,0.9)] sm:text-base ${
-              backgroundImage ? "max-w-md sm:max-w-lg" : "max-w-2xl"
-            }`}
-          >
-            {description}
-          </p>
+          />
+          <MotionSection delay={0.35}>
+            <p
+              className={`text-sm leading-relaxed text-[#F5F1FC]/95 drop-shadow-[0_2px_14px_rgba(22,17,36,0.9)] sm:text-base ${
+                backgroundImage ? "max-w-md sm:max-w-lg" : "max-w-2xl"
+              }`}
+            >
+              {description}
+            </p>
+          </MotionSection>
           {children && <div className="pt-2">{children}</div>}
         </div>
       </div>

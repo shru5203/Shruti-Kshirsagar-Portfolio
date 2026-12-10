@@ -8,9 +8,11 @@ import {
 } from "@/services/api";
 
 export const metadata: Metadata = {
-  title: "Shruti Kshirsagar — Software Developer",
+  title: {
+    absolute: "Shruti Kshirsagar — Software Developer | Full Stack & React Native",
+  },
   description:
-    "Interactive portfolio of Shruti Kshirsagar showcasing full-stack web applications, REST APIs, React Native mobile apps, experience, and technical skills.",
+    "Full Stack & React Native Developer in Pune. Explore Shruti Kshirsagar's projects, REST APIs, and mobile apps built with React.js, Next.js, and Node.js.",
   alternates: { canonical: "/" },
 };
 

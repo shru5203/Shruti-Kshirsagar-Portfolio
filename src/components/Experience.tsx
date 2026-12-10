@@ -1,5 +1,6 @@
 import { Briefcase, MapPin } from "lucide-react";
 import type { ExperienceItem } from "@/types";
+import { BlurText } from "./BlurText";
 import { MotionSection } from "./MotionSection";
 
 export function Experience({ experiences }: { experiences: ExperienceItem[] }) {
@@ -9,12 +10,12 @@ export function Experience({ experiences }: { experiences: ExperienceItem[] }) {
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#CDB8FF]">
           Career Timeline
         </p>
-        <h2
+        <BlurText
+          as="h2"
           id="experience-heading"
-          className="font-display text-3xl tracking-tight text-[#F5F1FC] sm:text-4xl"
-        >
-          Professional Experience
-        </h2>
+          text="Professional Experience"
+          className="font-display text-3xl font-bold tracking-tight text-[#F5F1FC] sm:text-4xl"
+        />
       </div>
 
       <div className="space-y-6">
@@ -27,7 +28,7 @@ export function Experience({ experiences }: { experiences: ExperienceItem[] }) {
                     <Briefcase size={13} />
                     <span>{exp.company}</span>
                   </div>
-                  <h3 className="mt-1.5 font-display text-2xl text-[#F5F1FC] sm:text-3xl">
+                  <h3 className="mt-1.5 font-display text-2xl font-bold text-[#F5F1FC] sm:text-3xl">
                     {exp.position}
                   </h3>
                 </div>

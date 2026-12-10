@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
+import { MotionSection } from "@/components/MotionSection";
 import type { Project } from "@/types";
 
 export function ProjectCard({
@@ -44,19 +45,21 @@ export function ProjectCard({
             </div>
           </div>
 
-          <div className="space-y-2.5">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#CDB8FF]/90">
-              {project.role}
-            </p>
-            <Link href={`/projects/${project.slug}`} className="block group/title">
-              <h3 className="font-display text-3xl leading-[1.15] font-bold tracking-tight text-[#F5F1FC] transition-colors group-hover/title:text-[#CDB8FF] sm:text-4xl">
-                {project.title}
-              </h3>
-            </Link>
-            <p className="max-w-xl text-sm leading-relaxed text-[#F5F1FC]/75 sm:text-base">
-              {project.summary}
-            </p>
-          </div>
+          <MotionSection>
+            <div className="space-y-2.5">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#CDB8FF]/90">
+                {project.role}
+              </p>
+              <Link href={`/projects/${project.slug}`} className="block group/title">
+                <h3 className="font-display text-3xl leading-[1.15] font-bold tracking-tight text-[#F5F1FC] transition-colors group-hover/title:text-[#CDB8FF] sm:text-4xl">
+                  {project.title}
+                </h3>
+              </Link>
+              <p className="max-w-xl text-sm leading-relaxed text-[#F5F1FC]/75 sm:text-base">
+                {project.summary}
+              </p>
+            </div>
+          </MotionSection>
 
           <div className="flex flex-wrap gap-2">
             {project.technologies.slice(0, 4).map((tech) => (
@@ -123,7 +126,10 @@ export function ProjectCard({
           <div className="overflow-hidden rounded-xl border border-[#CDB8FF]/15 bg-[#161124]">
             <img
               src={project.imageUrl || "/projects/next-hrms.webp"}
-              alt={`${project.title} preview`}
+              alt={
+                project.imageAlt ||
+                `${project.title} — ${project.category} application interface`
+              }
               loading="lazy"
               decoding="async"
               className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"

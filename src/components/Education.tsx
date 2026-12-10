@@ -1,5 +1,6 @@
 import { Award, GraduationCap } from "lucide-react";
 import { CERTIFICATIONS, EDUCATION } from "@/data/fallbackPortfolio";
+import { BlurText } from "./BlurText";
 import { MotionSection } from "./MotionSection";
 
 export function Education() {
@@ -9,12 +10,12 @@ export function Education() {
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#CDB8FF]">
           Academic & Training
         </p>
-        <h2
+        <BlurText
+          as="h2"
           id="education-heading"
-          className="font-display text-3xl tracking-tight text-[#F5F1FC] sm:text-4xl"
-        >
-          Education & Certifications
-        </h2>
+          text="Education & Certifications"
+          className="font-display text-3xl font-bold tracking-tight text-[#F5F1FC] sm:text-4xl"
+        />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -27,7 +28,7 @@ export function Education() {
 
             {EDUCATION.map((edu) => (
               <div key={edu.degree} className="space-y-2">
-                <h3 className="font-display text-2xl text-[#F5F1FC]">
+                <h3 className="font-display text-2xl font-bold text-[#F5F1FC]">
                   {edu.degree}
                 </h3>
                 <p className="text-sm text-[#F5F1FC]/80">{edu.institution}</p>

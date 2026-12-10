@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { PROFILE } from "@/data/fallbackPortfolio";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const cormorantGaramond = localFont({
@@ -31,7 +32,9 @@ const manrope = localFont({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const SITE_URL = getSiteUrl();
+const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | Shruti Kshirsagar",
   },
   description:
-    "Portfolio of Shruti Kshirsagar, Software Developer building responsive web applications, RESTful APIs, and React Native mobile apps using React.js, Next.js, Node.js, Express.js, MySQL, and MongoDB.",
+    "Shruti Kshirsagar — Full Stack & React Native Developer in Pune building responsive web apps, REST APIs, and mobile apps with React.js, Next.js & Node.js.",
   keywords: [
     "Shruti Kshirsagar",
     "Software Developer",
@@ -51,22 +54,26 @@ export const metadata: Metadata = {
     "Node.js Express Developer",
     "Pune Software Developer",
   ],
-  authors: [{ name: PROFILE.fullName }],
+  authors: [{ name: PROFILE.fullName, url: SITE_URL }],
   creator: PROFILE.fullName,
   openGraph: {
     type: "website",
     locale: "en_IN",
+    url: SITE_URL,
     siteName: "Shruti Kshirsagar Portfolio",
-    title: "Shruti Kshirsagar — Software Developer",
+    title: "Shruti Kshirsagar — Software Developer | Full Stack & React Native",
     description:
-      "Full-stack web, REST API, and React Native mobile engineering portfolio of Shruti Kshirsagar.",
+      "Full Stack & React Native Developer in Pune building responsive web apps, REST APIs, and mobile apps with React.js, Next.js & Node.js.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shruti Kshirsagar — Software Developer",
+    title: "Shruti Kshirsagar — Software Developer | Full Stack & React Native",
     description:
-      "Full-stack web, REST API, and React Native mobile engineering portfolio.",
+      "Full Stack & React Native Developer in Pune building responsive web apps, REST APIs, and mobile apps with React.js, Next.js & Node.js.",
   },
+  verification: GOOGLE_SITE_VERIFICATION
+    ? { google: GOOGLE_SITE_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,
@@ -84,13 +91,25 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const sameAs = [PROFILE.linkedinUrl, PROFILE.githubUrl].filter(Boolean);
+
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: PROFILE.fullName,
-    jobTitle: PROFILE.roleTitle,
+    jobTitle: "Full Stack & React Native Developer",
+    description: PROFILE.positioning,
     url: SITE_URL,
     email: `mailto:${PROFILE.email}`,
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    worksFor: {
+      "@type": "Organization",
+      name: "Vionsys IT Solutions India Pvt. Ltd.",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "G.H. Raisoni College of Engineering and Management",
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Pune",
@@ -100,6 +119,7 @@ export default function RootLayout({
     knowsAbout: [
       "React.js",
       "Next.js",
+      "React-Query",
       "TypeScript",
       "Node.js",
       "Express.js",

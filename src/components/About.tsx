@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import { PROFILE } from "@/data/fallbackPortfolio";
+import { BlurText } from "./BlurText";
 import { MotionSection } from "./MotionSection";
 
 export function About() {
@@ -13,12 +14,13 @@ export function About() {
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#CDB8FF]">
                 About Shruti
               </p>
-              <h2
+              <BlurText
+                as="h2"
                 id="about-heading"
-                className="font-display text-3xl leading-[1.22] tracking-tight text-[#F5F1FC] sm:text-4xl"
-              >
-                {PROFILE.positioning}
-              </h2>
+                text={PROFILE.positioning}
+                stagger={0.045}
+                className="font-display text-3xl font-bold leading-[1.22] tracking-tight text-[#F5F1FC] sm:text-4xl"
+              />
               <p className="text-sm leading-relaxed text-[#F5F1FC]/75 sm:text-base">
                 {PROFILE.summary}
               </p>
